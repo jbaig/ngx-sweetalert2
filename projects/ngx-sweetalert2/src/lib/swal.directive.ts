@@ -12,7 +12,7 @@ import {
 } from "@angular/core";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
-import Swal, { SweetAlertArrayOptions, SweetAlertOptions } from "sweetalert2";
+import { SweetAlertArrayOptions, SweetAlertOptions, SweetAlertResult } from "sweetalert2";
 import { SwalComponent } from "./swal.component";
 
 /**
@@ -103,7 +103,7 @@ export class SwalDirective implements OnInit, OnDestroy {
      *     }
      */
     @Output()
-    public readonly dismiss = new EventEmitter<Swal.DismissReason | undefined>();
+    public readonly dismiss = new EventEmitter<SweetAlertResult["dismiss"] | undefined>();
 
     /**
      * When the user does not provides a SwalComponent instance, we create it on-the-fly and assign the plain-object
